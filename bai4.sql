@@ -26,11 +26,11 @@ BEGIN
     IF p_amount <= 0 THEN
         SET p_status_message = 'LỖI: Số tiền thanh toán không hợp lệ (phải > 0).';
     ELSE
-        START TRANSACTION;
-
         SELECT balance INTO v_current_balance
         FROM Wallets
         WHERE patient_id = p_patient_id;
+
+		START TRANSACTION;
 
         IF v_current_balance < p_amount THEN
             ROLLBACK;
